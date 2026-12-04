@@ -6,6 +6,7 @@ if not MaxDps then return end
 local BeastMastery = {}
 
 function Hunter:BeastMastery()
+    if not MaxDps.IsSpellOnCooldown(2649, true) then MaxDps:GlowInteruptMidnight(2649) end --  Counter Shot
     if not MaxDps.Near(8) then
         if (not MaxDps.IsTrackedAuraActive(1978) and (MaxDps.Power("mana") >= 30)) and not MaxDps.IsSpellOnCooldown(1978, true) then return 1978 end --  Serpent Sting
     end
